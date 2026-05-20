@@ -52,6 +52,7 @@ int main(int argc, char *argv[])
     if(argc > 1)
     {
         printf("%s : Start Up Error ", argv[0]);
+		printf("\nPress any key to continue...\n");
 		fflush(stdin);
 		getch();
 		return (exit);
@@ -77,6 +78,7 @@ int main(int argc, char *argv[])
 		    default:
 			{
 				printf("INVALID OPTION!");
+				printf("\nPress any key to continue...\n");
 				fflush(stdin);
 				getch();
 				break;
@@ -129,7 +131,7 @@ void main_menu(void)
     printf("\n|               [2] EXIT                      |");
     printf("\n|_____________________________________________|");
 
-	printf("\n\nENTER NUMBER:");
+	printf("\n\nENTER NUMBER: ");
 }
 
 void start_game(void)
@@ -333,6 +335,7 @@ void start_game(void)
 	printf("\n|Note : Please remember final score of all player to manage player details|");
 	printf("\n`_________________________________________________________________________'\n");
 
+	printf("\nPress any key to continue...\n");
 	fflush(stdin);
 	getch();
 	manage_player();
@@ -377,6 +380,7 @@ void manage_player(void)
 			default:
 			{
 				printf("INVALID OPTION!");
+				printf("\nPress any key to continue...\n");
 				getch();
 			}
 		}
@@ -402,7 +406,7 @@ void player_menu(void)
     printf("\n|              [5] PROCEED                    |");
     printf("\n|_____________________________________________|");
 
-	printf("\n\nENTER NUMBER:");
+	printf("\n\nENTER NUMBER: ");
 }
 
 void add_player(void)
@@ -491,6 +495,7 @@ void delete_player(void)
         else
             printf("\nNumber to be deleted is not in the list !!! ");
     }
+    printf("\nPress any key to continue...\n");
     fflush(stdin);
 	getch();
 }
@@ -541,6 +546,7 @@ void search_player(void)
           	printf("\nSorry, no match found ");
         }
     }
+    printf("\nPress any key to continue...\n");
     fflush(stdin);
 	getch();
 }
@@ -603,6 +609,7 @@ void update_player(void)
         }
     }
 
+	printf("\nPress any key to continue...\n");
 	fflush(stdin);
 	getch();
 }
@@ -680,6 +687,7 @@ void score_game(void)
             }
     }
 
+    printf("\nPress any key to continue...\n");
     fflush(stdin);
 	getch();
 }
