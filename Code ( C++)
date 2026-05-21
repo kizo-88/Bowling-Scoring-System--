@@ -453,38 +453,45 @@ void delete_player(void)
 
         currentptr=headptr;
 
-        while(currentptr->ptrnext!=NULL)
+        while(currentptr != NULL)
         {
             if (currentptr->num.number == number)
             {
-                printf("\n _____________________________________________");
-                printf("\n|   Player   |        Name        |   Score   |");
-                printf("\n|____________|____________________|___________|");
-                printf("\n|     %d      |        %s        |    %d    |", currentptr->num.number, currentptr->name, currentptr->num.gme.score);
-                printf("\n|____________|____________________|___________|");
-                printf("\n\nThis player has been deleted");
                 break;
             }
-
-            else
-            {
-                previousptr=currentptr;
-                currentptr=currentptr->ptrnext;
-            }
+            previousptr = currentptr;
+            currentptr = currentptr->ptrnext;
         }
 
-        if(currentptr->num.number == number)
+        if(currentptr != NULL && currentptr->num.number == number)
         {
-            if (currentptr==headptr)
-            {
-                headptr=currentptr ->ptrnext;
-                free(currentptr);
-            }
+            char confirm;
+            printf("\n _____________________________________________");
+            printf("\n|   Player   |        Name        |   Score   |");
+            printf("\n|____________|____________________|___________|");
+            printf("\n| %-10d | %-18s | %-9d |", currentptr->num.number, currentptr->name, currentptr->num.gme.score);
+            printf("\n|____________|____________________|___________|");
 
+            printf("\n\nAre you sure you want to delete this player? (Y/N): ");
+            fflush(stdin);
+            scanf(" %c", &confirm);
+
+            if (confirm == 'Y' || confirm == 'y')
+            {
+                if (currentptr == headptr)
+                {
+                    headptr = currentptr->ptrnext;
+                }
+                else
+                {
+                    previousptr->ptrnext = currentptr->ptrnext;
+                }
+                free(currentptr);
+                printf("\nThis player has been deleted");
+            }
             else
             {
-                previousptr->ptrnext=currentptr->ptrnext;
-                free(currentptr);
+                printf("\nDeletion cancelled.");
             }
         }
 
