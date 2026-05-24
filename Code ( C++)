@@ -462,7 +462,6 @@ void delete_player(void)
                 printf("\n|____________|____________________|___________|");
                 printf("\n|     %d      |        %s        |    %d    |", currentptr->num.number, currentptr->name, currentptr->num.gme.score);
                 printf("\n|____________|____________________|___________|");
-                printf("\n\nThis player has been deleted");
                 break;
             }
 
@@ -475,16 +474,29 @@ void delete_player(void)
 
         if(currentptr->num.number == number)
         {
-            if (currentptr==headptr)
-            {
-                headptr=currentptr ->ptrnext;
-                free(currentptr);
-            }
+            char confirm;
+            printf("\n\nAre you sure you want to delete this player? (y/n): ");
+            fflush(stdin);
+            scanf(" %c", &confirm);
 
+            if (confirm == 'y' || confirm == 'Y')
+            {
+                if (currentptr==headptr)
+                {
+                    headptr=currentptr ->ptrnext;
+                    free(currentptr);
+                }
+
+                else
+                {
+                    previousptr->ptrnext=currentptr->ptrnext;
+                    free(currentptr);
+                }
+                printf("\nPlayer deleted successfully.\n");
+            }
             else
             {
-                previousptr->ptrnext=currentptr->ptrnext;
-                free(currentptr);
+                printf("\nDeletion cancelled.\n");
             }
         }
 
