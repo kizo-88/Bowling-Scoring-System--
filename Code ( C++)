@@ -158,7 +158,7 @@ void start_game(void)
     for(i=0; i<nop; i++)
 	{
     printf("\n Name : ");
-    scanf("%s",&name[i]);
+    scanf("%5s",name[i]);
     printf(" ____________________________________________");
 	}
 
@@ -321,12 +321,12 @@ void start_game(void)
     system("cls");
 
     printf("\n _________________________________________________________________________________ \n");
-	printf("| Lane:  %d, Game:  %d |__1__|__2__|__3__|__4__|__5__|__6__|__7__|__8__|__9__|__10__|\n",lane,game);
+	printf("| Lane: %-4d, Game: %-4d |__1__|__2__|__3__|__4__|__5__|__6__|__7__|__8__|__9__|__10__|\n",lane,game);
     for(i=0; i<nop; i++)
     {
-    printf("|                    | %d|%d | %d|%d | %d|%d | %d|%d | %d|%d | %d|%d | %d|%d | %d|%d | %d|%d | %d|%d %d|\n", pin1[i], pin2[i], pin3[i], pin4[i], pin5[i], pin6[i], pin7[i], pin8[i], pin9[i], pin10[i], pin11[i], pin12[i], pin13[i], pin14[i], pin15[i], pin16[i], pin17[i], pin18[i], pin19[i], pin20[i], pin21[i]);
-    printf("| Player:  %s      | %d  | %d  | %d  | %d  | %d  | %d  | %d  | %d  | %d  | %d  |\n", name[i], score1[i], score2[i], score3[i], score4[i], score5[i], score6[i], score7[i], score8[i], score9[i], totalscore[i]);
-    printf("`--------------------'-----'-----'-----'-----'-----'-----'-----'-----'-----'------'\n");
+    printf("|                      |%2d|%-2d|%2d|%-2d|%2d|%-2d|%2d|%-2d|%2d|%-2d|%2d|%-2d|%2d|%-2d|%2d|%-2d|%2d|%-2d|%2d|%2d|%2d|\n", pin1[i], pin2[i], pin3[i], pin4[i], pin5[i], pin6[i], pin7[i], pin8[i], pin9[i], pin10[i], pin11[i], pin12[i], pin13[i], pin14[i], pin15[i], pin16[i], pin17[i], pin18[i], pin19[i], pin20[i], pin21[i]);
+    printf("| Player: %-12s | %-3d | %-3d | %-3d | %-3d | %-3d | %-3d | %-3d | %-3d | %-3d | %-4d |\n", name[i], score1[i], score2[i], score3[i], score4[i], score5[i], score6[i], score7[i], score8[i], score9[i], totalscore[i]);
+    printf("`----------------------'-----'-----'-----'-----'-----'-----'-----'-----'-----'------'\n");
     }
 
 	printf("\n\n _________________________________________________________________________ ");
@@ -415,7 +415,7 @@ void add_player(void)
 	printf("\nEnter Player Number: ");
 	scanf("%d",&newptr->num.number);
 	printf("\nEnter Name: ");
-	scanf("%s",&newptr->name);
+	scanf("%49s",newptr->name);
 	printf("\nEnter Lane: ");
 	scanf("%d",&newptr->num.gme.frm.lane);
 	printf("\nEnter Game: ");
@@ -460,7 +460,7 @@ void delete_player(void)
                 printf("\n _____________________________________________");
                 printf("\n|   Player   |        Name        |   Score   |");
                 printf("\n|____________|____________________|___________|");
-                printf("\n|     %d      |        %s        |    %d    |", currentptr->num.number, currentptr->name, currentptr->num.gme.score);
+                printf("\n| %-10d | %-18s | %-9d |", currentptr->num.number, currentptr->name, currentptr->num.gme.score);
                 printf("\n|____________|____________________|___________|");
                 printf("\n\nThis player has been deleted");
                 break;
@@ -533,7 +533,7 @@ void search_player(void)
             printf("\n _____________________________________________");
             printf("\n|   Player   |        Name        |   Score   |");
             printf("\n|____________|____________________|___________|");
-            printf("\n|     %d      |        %s        |    %d    |", currentptr->num.number, currentptr->name, currentptr->num.gme.score);
+            printf("\n| %-10d | %-18s | %-9d |", currentptr->num.number, currentptr->name, currentptr->num.gme.score);
             printf("\n|____________|____________________|___________|");
         }
         else
@@ -586,7 +586,7 @@ void update_player(void)
             printf("\n _____________________________________________");
             printf("\n|   Player   |        Name        |   Score   |");
             printf("\n|____________|____________________|___________|");
-            printf("\n|     %d      |        %s        |    %d    |", currentptr->num.number, currentptr->name, old);
+            printf("\n| %-10d | %-18s | %-9d |", currentptr->num.number, currentptr->name, old);
             printf("\n|____________|____________________|___________|\n");
             printf("\n                       ||                     ");
             printf("\n                       ||                     ");
@@ -594,7 +594,7 @@ void update_player(void)
             printf("\n _____________________________________________");
             printf("\n|   Player   |        Name        |   Score   |");
             printf("\n|____________|____________________|___________|");
-            printf("\n|     %d      |        %s        |    %d    |", currentptr->num.number, currentptr->name, news);
+            printf("\n| %-10d | %-18s | %-9d |", currentptr->num.number, currentptr->name, news);
             printf("\n|____________|____________________|___________|");
         }
         else
@@ -629,8 +629,8 @@ void score_game(void)
 
         do
         {
-            printf("\n|   Lane : %d  |     %d      |        %s        |    %d    |", currentptr->num.gme.frm.lane, currentptr->num.number, currentptr->name, currentptr->num.gme.score);
-            printf("\n|   Game : %d  |            |                    |           |", currentptr->num.gme.frm.game);
+            printf("\n| Lane : %-4d | %-10d | %-18s | %-9d |", currentptr->num.gme.frm.lane, currentptr->num.number, currentptr->name, currentptr->num.gme.score);
+            printf("\n| Game : %-4d |            |                    |           |", currentptr->num.gme.frm.game);
             printf("\n|_____________|____________|____________________|___________|");
 
             score[a] = currentptr->num.gme.score;
@@ -675,7 +675,7 @@ void score_game(void)
 
         for(i=0; i<b; i++)
             {
-                printf("\n|      %d      |", score[i]);
+                printf("\n| %-13d |", score[i]);
                 printf("\n|_______________|");
             }
     }
