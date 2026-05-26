@@ -1,0 +1,3 @@
+## 2024-05-26 - Add confirmation for destructive action in CLI
+**Learning:** Terminal/CLI based programs often lack confirmation states for destructive actions (like deleting a user), making accidental data loss easy. Moving the player search logic to evaluate fully before prompting gives context to the destructive prompt.
+**Action:** Always verify that a deletion action or other destructive state in a CLI has a `(y/n)` confirmation step, ensuring that the details of what is about to be deleted are clearly displayed.
