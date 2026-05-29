@@ -1,0 +1,3 @@
+## 2024-05-24 - Interactive CLI Input Clearing
+**Learning:** In C-based CLI applications that rely on raw terminal input functions like `getch()` (or Windows-specific `conio.h`), the standard input buffer often retains trailing newlines from previous `scanf` calls. Using `fflush(stdin)` is non-portable (undefined on POSIX). This causes critical prompts like "Are you sure?" to be immediately bypassed or misread if the buffer isn't cleanly flushed.
+**Action:** Always implement a safe character-clearing loop (`while ((c = getchar()) != '\n' && c != EOF) { }`) before soliciting new single-character interactions, particularly for destructive actions that require user confirmation.

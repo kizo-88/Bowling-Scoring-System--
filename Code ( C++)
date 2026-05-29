@@ -452,17 +452,18 @@ void delete_player(void)
         scanf("%d",&number);
 
         currentptr=headptr;
+        int found = 0;
 
-        while(currentptr->ptrnext!=NULL)
+        while(currentptr!=NULL)
         {
             if (currentptr->num.number == number)
             {
+                found = 1;
                 printf("\n _____________________________________________");
                 printf("\n|   Player   |        Name        |   Score   |");
                 printf("\n|____________|____________________|___________|");
                 printf("\n|     %d      |        %s        |    %d    |", currentptr->num.number, currentptr->name, currentptr->num.gme.score);
                 printf("\n|____________|____________________|___________|");
-                printf("\n\nThis player has been deleted");
                 break;
             }
 
@@ -473,18 +474,31 @@ void delete_player(void)
             }
         }
 
-        if(currentptr->num.number == number)
+        if(found)
         {
-            if (currentptr==headptr)
-            {
-                headptr=currentptr ->ptrnext;
-                free(currentptr);
-            }
+            char confirm;
+            printf("\n\nAre you sure you want to delete this player? (Y/N): ");
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF) { }
+            confirm = (char)getch();
 
+            if (confirm == 'Y' || confirm == 'y')
+            {
+                if (currentptr==headptr)
+                {
+                    headptr=currentptr ->ptrnext;
+                    free(currentptr);
+                }
+                else
+                {
+                    previousptr->ptrnext=currentptr->ptrnext;
+                    free(currentptr);
+                }
+                printf("\n\nThis player has been deleted");
+            }
             else
             {
-                previousptr->ptrnext=currentptr->ptrnext;
-                free(currentptr);
+                printf("\n\nPlayer deletion cancelled");
             }
         }
 
