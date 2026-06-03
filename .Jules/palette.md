@@ -1,0 +1,3 @@
+## 2024-06-03 - Add Confirmation Dialog for Destructive Actions
+**Learning:** Destructive actions like deleting a player without user confirmation lead to accidental data loss and a poor user experience. Specifically, in command-line tools built with standard C inputs (`scanf`), trailing newline characters can trigger immediate bypass of consecutive prompts unless explicitly handled.
+**Action:** Always wrap destructive operations (like deletes) with an explicit confirmation step ("Are you sure? (Y/N)"). In C code on POSIX systems, clear the input buffer safely with `int c; while ((c = getchar()) != '\n' && c != EOF) { }` instead of relying on `fflush(stdin)` to ensure the confirmation prompt awaits user input.
