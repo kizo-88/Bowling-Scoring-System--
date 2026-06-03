@@ -453,7 +453,7 @@ void delete_player(void)
 
         currentptr=headptr;
 
-        while(currentptr->ptrnext!=NULL)
+        while(currentptr != NULL)
         {
             if (currentptr->num.number == number)
             {
@@ -462,10 +462,34 @@ void delete_player(void)
                 printf("\n|____________|____________________|___________|");
                 printf("\n|     %d      |        %s        |    %d    |", currentptr->num.number, currentptr->name, currentptr->num.gme.score);
                 printf("\n|____________|____________________|___________|");
-                printf("\n\nThis player has been deleted");
+
+                int c;
+                while ((c = getchar()) != '\n' && c != EOF) { }
+
+                char confirm;
+                printf("\n\nAre you sure you want to delete this player? (Y/N): ");
+                scanf("%c", &confirm);
+
+                if (confirm == 'Y' || confirm == 'y')
+                {
+                    if (currentptr==headptr)
+                    {
+                        headptr=currentptr ->ptrnext;
+                        free(currentptr);
+                    }
+                    else
+                    {
+                        previousptr->ptrnext=currentptr->ptrnext;
+                        free(currentptr);
+                    }
+                    printf("\n\nThis player has been deleted");
+                }
+                else
+                {
+                    printf("\n\nDeletion cancelled.");
+                }
                 break;
             }
-
             else
             {
                 previousptr=currentptr;
@@ -473,23 +497,10 @@ void delete_player(void)
             }
         }
 
-        if(currentptr->num.number == number)
+        if(currentptr == NULL)
         {
-            if (currentptr==headptr)
-            {
-                headptr=currentptr ->ptrnext;
-                free(currentptr);
-            }
-
-            else
-            {
-                previousptr->ptrnext=currentptr->ptrnext;
-                free(currentptr);
-            }
-        }
-
-        else
             printf("\nNumber to be deleted is not in the list !!! ");
+        }
     }
     fflush(stdin);
 	getch();
