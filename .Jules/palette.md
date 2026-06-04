@@ -1,0 +1,3 @@
+## 2024-05-24 - CLI Fixed Column Width Alignment
+**Learning:** Terminal applications that output tables built with ASCII art borders suffer severe alignment issues when displaying variable-length data (like player names or scores > 9). Simple `%d` or `%s` formatters cause adjacent columns and trailing pipes `|` to shift right, breaking the grid.
+**Action:** When working on CLI UX, always enforce strict fixed-width modifiers (e.g., `%-18s` for left-aligned strings, `%4d` for right-aligned integers) inside formatted output loops to guarantee a robust, visually stable grid layout regardless of the data length.
