@@ -1,0 +1,3 @@
+## 2024-11-20 - Adding Success Feedback to Form Submissions in Interactive CLI
+**Learning:** In terminal-based applications that heavily rely on clearing the screen (`system("cls")`), forms that complete successfully without pausing leave users confused whether their action succeeded or failed, as they are immediately thrown back to the menu.
+**Action:** Always include explicit success confirmation messages (e.g. `\nPlayer added successfully!`) and a pause prompt (`PRESS ANY KEY TO CONTINUE` with a combination of safe input buffer clearing and `getch()`) so the user has time to process the system state change before the screen refreshes.
