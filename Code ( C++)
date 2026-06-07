@@ -76,7 +76,8 @@ int main(int argc, char *argv[])
 			}
 		    default:
 			{
-				printf("INVALID OPTION!");
+				printf("\nINVALID OPTION!");
+				printf("\n\nPRESS ANY KEY TO CONTINUE");
 				fflush(stdin);
 				getch();
 				break;
@@ -332,6 +333,7 @@ void start_game(void)
 	printf("\n\n _________________________________________________________________________ ");
 	printf("\n|Note : Please remember final score of all player to manage player details|");
 	printf("\n`_________________________________________________________________________'\n");
+	printf("\nPRESS ANY KEY TO CONTINUE");
 
 	fflush(stdin);
 	getch();
@@ -376,7 +378,8 @@ void manage_player(void)
 			}
 			default:
 			{
-				printf("INVALID OPTION!");
+				printf("\nINVALID OPTION!");
+				printf("\n\nPRESS ANY KEY TO CONTINUE");
 				getch();
 			}
 		}
@@ -491,6 +494,7 @@ void delete_player(void)
         else
             printf("\nNumber to be deleted is not in the list !!! ");
     }
+    printf("\n\nPRESS ANY KEY TO CONTINUE");
     fflush(stdin);
 	getch();
 }
@@ -541,6 +545,7 @@ void search_player(void)
           	printf("\nSorry, no match found ");
         }
     }
+    printf("\n\nPRESS ANY KEY TO CONTINUE");
     fflush(stdin);
 	getch();
 }
@@ -603,6 +608,7 @@ void update_player(void)
         }
     }
 
+	printf("\n\nPRESS ANY KEY TO CONTINUE");
 	fflush(stdin);
 	getch();
 }
@@ -680,6 +686,7 @@ void score_game(void)
             }
     }
 
+    printf("\n\nPRESS ANY KEY TO CONTINUE");
     fflush(stdin);
 	getch();
 }
