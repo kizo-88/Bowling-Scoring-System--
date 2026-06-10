@@ -1,0 +1,3 @@
+## 2024-06-10 - Add explicit instructions for CLI pauses
+**Learning:** Users may assume a CLI application is frozen when it pauses for input (e.g. `getch()`) without displaying a clear prompt, which negatively impacts the user experience.
+**Action:** Always add explicit text instructions like "PRESS ANY KEY TO CONTINUE..." or "PRESS ANY KEY TO EXIT..." before issuing blocking calls that wait for user interaction, ensuring clear state feedback.
