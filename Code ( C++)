@@ -434,6 +434,11 @@ void add_player(void)
         newptr->ptrnext=headptr;
 		headptr=newptr;
     }
+
+    printf("\n\nPlayer added successfully!");
+    printf("\nPRESS ANY KEY TO CONTINUE...");
+    fflush(stdin);
+    getch();
 }
 
 void delete_player(void)
