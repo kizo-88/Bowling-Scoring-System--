@@ -1,0 +1,3 @@
+## 2024-11-23 - Avoid Silent Success in CLI Applications
+**Learning:** When users perform an action in a terminal application (like adding a player or creating a resource), immediately clearing the screen and returning to the menu without confirmation causes confusion. Users may wonder if their action succeeded or failed, as they receive no visual feedback.
+**Action:** Always provide explicit success confirmation messages (e.g., "Player added successfully!") followed by a pause (e.g., "PRESS ANY KEY TO CONTINUE") before returning to menus or clearing the screen. This ensures the user acknowledges the result of their action.
