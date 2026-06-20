@@ -158,7 +158,7 @@ void start_game(void)
     for(i=0; i<nop; i++)
 	{
     printf("\n Name : ");
-    scanf("%s",&name[i]);
+    scanf("%s",name[i]);
     printf(" ____________________________________________");
 	}
 
@@ -415,7 +415,7 @@ void add_player(void)
 	printf("\nEnter Player Number: ");
 	scanf("%d",&newptr->num.number);
 	printf("\nEnter Name: ");
-	scanf("%s",&newptr->name);
+	scanf("%s",newptr->name);
 	printf("\nEnter Lane: ");
 	scanf("%d",&newptr->num.gme.frm.lane);
 	printf("\nEnter Game: ");
@@ -434,6 +434,10 @@ void add_player(void)
         newptr->ptrnext=headptr;
 		headptr=newptr;
     }
+
+    printf("\nPlayer added successfully!\n");
+    printf("\nPRESS ENTER TO CONTINUE");
+    int c; while ((c = getchar()) != '\n' && c != EOF); getchar();
 }
 
 void delete_player(void)
