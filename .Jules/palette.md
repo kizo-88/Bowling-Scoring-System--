@@ -1,0 +1,3 @@
+## 2024-05-24 - Explicit Success Messages in CLI
+**Learning:** Silent successes in interactive CLI apps (e.g. returning to menu and clearing screen immediately after an action) lead to confusing user experiences where users are unsure if their action succeeded.
+**Action:** Ensure all modifying operations provide an explicit success message followed by a keypress pause (e.g., `PRESS ENTER TO CONTINUE`) before returning to the main loop.
