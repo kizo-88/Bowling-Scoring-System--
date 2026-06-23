@@ -77,6 +77,7 @@ int main(int argc, char *argv[])
 		    default:
 			{
 				printf("INVALID OPTION!");
+				printf("\nPRESS ANY KEY TO CONTINUE");
 				fflush(stdin);
 				getch();
 				break;
@@ -374,9 +375,16 @@ void manage_player(void)
 			    score_game();
 				break;
 			}
+			case '6':
+			{
+			    exit = 1;
+				break;
+			}
 			default:
 			{
 				printf("INVALID OPTION!");
+				printf("\nPRESS ANY KEY TO CONTINUE");
+				fflush(stdin);
 				getch();
 			}
 		}
@@ -399,7 +407,9 @@ void player_menu(void)
     printf("\n|_____________________________________________|");
     printf("\n|              [4] UPDATE PLAYER              |");
     printf("\n|_____________________________________________|");
-    printf("\n|              [5] PROCEED                    |");
+    printf("\n|              [5] VIEW GAME SCORES           |");
+    printf("\n|_____________________________________________|");
+    printf("\n|              [6] RETURN TO MAIN MENU        |");
     printf("\n|_____________________________________________|");
 
 	printf("\n\nENTER NUMBER:");
@@ -434,6 +444,11 @@ void add_player(void)
         newptr->ptrnext=headptr;
 		headptr=newptr;
     }
+
+    printf("\n\nPlayer successfully added!");
+    printf("\n\nPRESS ANY KEY TO CONTINUE");
+    fflush(stdin);
+    getch();
 }
 
 void delete_player(void)
@@ -491,6 +506,7 @@ void delete_player(void)
         else
             printf("\nNumber to be deleted is not in the list !!! ");
     }
+    printf("\n\nPRESS ANY KEY TO CONTINUE");
     fflush(stdin);
 	getch();
 }
@@ -541,6 +557,7 @@ void search_player(void)
           	printf("\nSorry, no match found ");
         }
     }
+    printf("\n\nPRESS ANY KEY TO CONTINUE");
     fflush(stdin);
 	getch();
 }
@@ -603,6 +620,7 @@ void update_player(void)
         }
     }
 
+    printf("\n\nPRESS ANY KEY TO CONTINUE");
 	fflush(stdin);
 	getch();
 }
@@ -680,6 +698,7 @@ void score_game(void)
             }
     }
 
+    printf("\n\nPRESS ANY KEY TO CONTINUE");
     fflush(stdin);
 	getch();
 }
