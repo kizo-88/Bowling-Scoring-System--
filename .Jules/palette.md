@@ -1,0 +1,3 @@
+## 2024-06-23 - CLI Silent Pauses & Infinite Menu Loops
+**Learning:** In terminal applications, relying on silent `getch()` pauses creates the illusion of the application hanging, leading to poor UX. Furthermore, missing success messages ("silent successes") leave users uncertain if their actions (like adding a player) worked. Lastly, infinite sub-menu loops without a "Return to Main Menu" option severely hinder navigation.
+**Action:** When working on CLI apps, always add explicit "PRESS ANY KEY TO CONTINUE" prompts before blocking input calls, ensure successful actions output clear confirmation messages before pausing and clearing the screen, and verify that all sub-menus have an explicit escape hatch (e.g., "Return to Main Menu").
