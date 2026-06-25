@@ -1,0 +1,1 @@
+## 2026-06-25 - Add explicit feedback after CLI actions\n**Learning:** In a CLI, actions that clear the screen immediately after succeeding leave users confused. Silent successes in terminal apps create a jarring experience.\n**Action:** Always print explicit success messages and pause for user input before returning to the menu or clearing the screen.
