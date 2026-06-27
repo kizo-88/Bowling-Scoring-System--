@@ -1,0 +1,3 @@
+## 2024-06-27 - Explicit Feedback and Pauses in CLI Applications
+**Learning:** Silent successes in CLI applications (like adding a user and returning immediately to a menu or clearing the screen) can confuse users, leaving them wondering if the action actually worked. Users expect clear confirmation.
+**Action:** Always provide explicit success confirmation messages followed by a clear instruction to pause (e.g., "PRESS ENTER TO CONTINUE") before clearing the screen or returning to a menu, ensuring users have time to read the feedback.
