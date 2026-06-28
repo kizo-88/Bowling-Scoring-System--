@@ -1,0 +1,3 @@
+## 2024-10-24 - Avoiding Silent Successes in CLI
+**Learning:** In CLI applications, immediately returning to a main menu or clearing the screen after completing an action without any feedback leads to a jarring user experience and leaves users uncertain if their action succeeded.
+**Action:** When implementing actions in the CLI (like adding a player), avoid silent successes by providing explicit success confirmation messages followed by a pause (e.g., 'PRESS ENTER TO CONTINUE') before returning to menus or clearing the screen.
