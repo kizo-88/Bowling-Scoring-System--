@@ -1,0 +1,3 @@
+## 2024-07-01 - Add Success Feedback to Form Submissions in CLI
+**Learning:** In interactive CLI applications, failing to provide explicit success feedback (such as clearing the screen immediately after saving) leaves users confused about whether their action succeeded or if the application skipped the step. This lack of confirmation degrades usability significantly for critical actions like adding data.
+**Action:** Always print explicit success confirmations (e.g., "Player successfully added!") followed by a pause (e.g., pressing ENTER) before returning to menus or clearing the screen to ensure the feedback is readable.
