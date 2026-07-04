@@ -1,0 +1,3 @@
+## 2024-07-04 - Preventing Silent Successes in CLI Apps
+**Learning:** In CLI applications (especially those that frequently clear the screen with `system("cls")`), executing an action like adding a record without providing a success message or pausing will result in a silent success where the user returns to the menu without confirmation that their action worked. This feels disjointed and confusing.
+**Action:** When adding or updating records in a CLI, always display a clear success message and pause for user input (using robust logic like a newline consumption loop followed by `getchar()` in C to handle lingering newlines from preceding `scanf`s) before clearing the screen and returning to the menu.
