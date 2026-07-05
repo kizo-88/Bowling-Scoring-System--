@@ -1,0 +1,3 @@
+## 2026-07-05 - Add explicit success confirmation to add_player action
+**Learning:** In CLI applications, a silent success state (e.g. adding a player and immediately returning to the menu by clearing the screen) creates a disjointed user experience where the user is uncertain if their action worked.
+**Action:** When performing data mutation actions (like adding or deleting records), always present an explicit success or error message followed by a user prompt (e.g., PRESS ENTER TO CONTINUE) before clearing the screen and returning to the main menu.
