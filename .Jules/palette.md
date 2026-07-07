@@ -1,0 +1,3 @@
+## 2024-07-07 - Add explicit feedback to player creation
+**Learning:** In CLI applications, silent successes followed immediately by a screen clear (`system("cls")`) can be highly disorienting. Users miss confirmation of their actions because the UI resets instantly without providing feedback.
+**Action:** Always provide explicit success/failure messages and implement a pause mechanism (e.g., waiting for the user to press a key) before returning to a main menu and clearing the screen. Use a robust input buffer clearing method like `while ((c = getchar()) != '\n' && c != EOF); getchar();` instead of `fflush(stdin)` or `getch()` for consistent cross-platform behavior when pausing.
